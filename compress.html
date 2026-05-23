@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="compress.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Tab Nav -->
+    <nav class="tab-nav">
+      <button class="tab-btn" data-tab="tools" onclick="switchTab('tools')">🛠️ 工具库</button>
+      <button class="tab-btn active" data-tab="compress">🖼️ 图片压缩</button>
+    </nav>
+
+    <div class="content" id="compress-panel">
+
+      <!-- Drop Zone -->
+      <div id="drop-zone" class="drop-zone">
+        <div class="drop-zone-icon">📁</div>
+        <div class="drop-zone-text">拖拽图片到这里，或点击选择</div>
+        <div class="drop-zone-hint">支持 JPG / PNG / WebP / BMP / GIF</div>
+        <div id="file-name" class="drop-zone-filename" style="display:none"></div>
+      </div>
+      <input type="file" id="file-input" accept="image/*" style="display:none">
+
+      <!-- Settings -->
+      <div id="settings-area">
+        <div class="section-label">目标设置</div>
+
+        <div class="settings-grid">
+          <!-- Target Width -->
+          <div class="field-group">
+            <label class="field-label">目标宽度 (px)</label>
+            <input type="number" id="target-width" class="field-input" placeholder="如 1920" min="1" max="10000">
+          </div>
+          <!-- Target Height -->
+          <div class="field-group">
+            <label class="field-label">目标高度 (px)</label>
+            <input type="number" id="target-height" class="field-input" placeholder="如 1080" min="1" max="10000">
+          </div>
+          <!-- Target File Size -->
+          <div class="field-group">
+            <label class="field-label">目标文件大小</label>
+            <div class="size-input-wrap">
+              <input type="number" id="target-size" class="field-input" placeholder="如 200" min="1" step="1">
+              <select id="target-unit" class="field-input field-select">
+                <option value="KB">KB</option>
+                <option value="MB">MB</option>
+              </select>
+            </div>
+          </div>
+          <!-- Output Format -->
+          <div class="field-group">
+            <label class="field-label">输出格式</label>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" name="format" value="jpeg" checked> JPEG
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="format" value="png"> PNG
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="format" value="webp"> WebP
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lock Aspect Ratio -->
+        <div class="field-group full" style="margin-bottom:16px">
+          <label class="field-label">
+            <input type="checkbox" id="lock-ratio" checked style="margin-right:6px">
+            锁定宽高比（输入宽度自动计算高度，反之亦然）
+          </label>
+        </div>
+      </div>
+
+      <!-- Error Message -->
+      <div id="error-msg" class="error-msg"></div>
+
+      <!-- Compress Button -->
+      <button id="compress-btn" class="compress-btn" disabled>🗜️ 开始压缩</button>
+
+      <!-- Progress -->
+      <div id="progress-wrap" class="progress-wrap hidden">
+        <div class="progress-bar-bg">
+          <div id="progress-fill" class="progress-bar-fill"></div>
+        </div>
+        <div id="progress-text" class="progress-text">准备中...</div>
+      </div>
+
+      <!-- Results -->
+      <div id="result-section" class="result-section">
+        <!-- File Info Cards -->
+        <div class="section-label">压缩结果</div>
+        <div class="result-cards">
+          <div class="result-card">
+            <div class="result-card-label">原始大小</div>
+            <div class="result-card-value" id="orig-size-val">—</div>
+            <div class="result-card-sub" id="orig-dims">—</div>
+          </div>
+          <div class="result-card highlight">
+            <div class="result-card-label">压缩后</div>
+            <div class="result-card-value" id="comp-size-val">—</div>
+            <div class="result-card-sub" id="comp-dims">—</div>
+          </div>
+          <div class="result-card savings">
+            <div class="result-card-label">体积减少</div>
+            <div class="result-card-value" id="savings-val">—</div>
+            <div class="result-card-sub" id="quality-used">—</div>
+          </div>
+          <div class="result-card">
+            <div class="result-card-label">压缩倍率</div>
+            <div class="result-card-value" id="ratio-val">—</div>
+            <div class="result-card-sub" id="format-used">—</div>
+          </div>
+        </div>
+
+        <!-- Preview -->
+        <div class="preview-section" id="preview-section">
+          <div class="section-label">效果预览</div>
+          <div class="preview-toggle">
+            <button class="preview-toggle-btn active" data-preview="compressed" onclick="switchPreview('compressed')">压缩后</button>
+            <button class="preview-toggle-btn" data-preview="original" onclick="switchPreview('original')">原图</button>
+            <button class="preview-toggle-btn" data-preview="sidebyside" onclick="switchPreview('sidebyside')">对比</button>
+          </div>
+          <div id="preview-images" class="preview-images"></div>
+        </div>
+
+        <!-- Download -->
+        <button id="download-btn" class="download-btn" disabled>
+          <span>⬇️</span>
+          <span id="download-text">下载压缩图片</span>
+        </button>
+
+        <!-- Reset -->
+        <button id="reset-btn" class="reset-btn">🔄 重新压缩（调整参数）</button>
+      </div>
+
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="compress.js"></script>
+</body>
+</html>

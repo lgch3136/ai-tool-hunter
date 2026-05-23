@@ -9,6 +9,9 @@ document.getElementById('search-input').addEventListener('input', onSearch);
 document.getElementById('modal-close').addEventListener('click', closeModal);
 document.getElementById('export-btn').addEventListener('click', exportTools);
 document.getElementById('import-btn').addEventListener('click', importTools);
+document.getElementById('tab-compress').addEventListener('click', () => {
+  chrome.tabs.create({ url: chrome.runtime.getURL('compress.html') });
+});
 
 async function init() {
   allTools = await loadTools();

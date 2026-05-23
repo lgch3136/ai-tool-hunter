@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AI Tool Hunter",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "选中关键词，一键搜索GitHub工具，自动记录安装和使用方法",
   "permissions": ["storage", "activeTab", "scripting"],
   "host_permissions": ["https://api.github.com/*"],
@@ -15,6 +15,10 @@
     "default_popup": "popup.html",
     "default_title": "AI Tool Hunter"
   },
+  "web_accessible_resources": [{
+    "resources": ["compress.html", "compress.css", "compress.js"],
+    "matches": ["<all_urls>"]
+  }],
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
